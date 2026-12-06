@@ -1,156 +1,52 @@
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Lock, Phone, UserCheck } from "lucide-react";
-
 import Navbar from "../components/Navbar";
-import { loginCustomer } from "../features/serviceRequest/serviceRequestSlice";
-import { formatPhoneNumber } from "../utils/formatters";
+import { signIn, signUpCustomer, signUpPro } from "../lib/auth";
 
-function getDigits(value) {
-  return value.replace(/\D/g, "");
-}
-
-function Login() {
-  const dispatch = useDispatch();
+export default function Login() {
   const location = useLocation();
   const navigate = useNavigate();
-  const request = useSelector((state) => state.serviceRequest);
-
-  const [identifier, setIdentifier] = useState("");
-  const [code, setCode] = useState("");
+  const [mode, setMode] = useState(location.state?.mode || "login");
+  const [form, setForm] = useState({ email: "", password: "", fullName: "", phone: "" });
   const [error, setError] = useState("");
-
-  const hasAccount = request.customerAccountCreated || request.bookingConfirmed;
-
-  function handleIdentifierChange(event) {
-    const value = event.target.value;
-
-    if (value.includes("@") || /[a-zA-Z]/.test(value)) {
-      setIdentifier(value.toLowerCase());
-      return;
-    }
-
-    setIdentifier(formatPhoneNumber(value));
-  }
-
-  function handleLogin(event) {
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const signup = mode !== "login";
+  function field(name) { return { value: form[name], onChange: e => setForm(f => ({ ...f, [name]: e.target.value })) }; }
+  async function submit(event) {
     event.preventDefault();
-
-    if (!hasAccount) {
-      setError("No MowMatch account found yet. Start by getting prices.");
-      return;
-    }
-
-    if (code.trim() !== "123456") {
-      setError("Use demo code 123456 for now.");
-      return;
-    }
-
-    const typedIdentifier = identifier.trim().toLowerCase();
-    const savedEmail = (request.email || "").trim().toLowerCase();
-    const savedPhoneDigits = getDigits(request.phone || "");
-    const typedPhoneDigits = getDigits(typedIdentifier);
-
-    const emailMatches = savedEmail && typedIdentifier === savedEmail;
-    const phoneMatches =
-      savedPhoneDigits && typedPhoneDigits === savedPhoneDigits;
-
-    if (!emailMatches && !phoneMatches) {
-      setError("That phone or email does not match your saved account.");
-      return;
-    }
-
-    setError("");
-    dispatch(loginCustomer());
-    const destination = location.state?.from
-      ? `${location.state.from.pathname || ""}${location.state.from.search || ""}${location.state.from.hash || ""}`
-      : "/dashboard";
-
-    navigate(destination, { replace: true });
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const action = mode === "pro" ? signUpPro : signup ? signUpCustomer : signIn;
+      const { data, error: authError } = await action({ ...form, email: form.email.trim() });
+      if (authError) throw authError;
+      if (!data.session) {
+        setMessage("Check your email to confirm your account, then log in.");
+        setMode("login"); setForm(f => ({ ...f, password: "" })); return;
+      }
+      const from = location.state?.from;
+      const destination = from?.pathname?.startsWith("/") && !from.pathname.startsWith("//") && from.pathname !== "/login"
+        ? from.pathname + (from.search || "") + (from.hash || "") : "/account";
+      navigate(destination, { replace: true });
+    } catch (err) { setError(err.message || "Authentication failed. Please try again."); }
+    finally { setBusy(false); }
   }
-
-  return (
-    <main className="min-h-screen bg-[#fff8e7] text-green-950">
-      <Navbar />
-
-      <section className="mx-auto flex max-w-xl px-4 py-10 sm:px-6">
-        <form
-          onSubmit={handleLogin}
-          className="readable-form w-full rounded-3xl bg-white p-5 shadow-lg ring-1 ring-green-100 sm:p-8"
-        >
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-green-50 text-green-700">
-            <UserCheck size={30} />
-          </div>
-
-          <h1 className="mt-5 text-center text-3xl font-black">
-            Log in to MowMatch
-          </h1>
-
-          <p className="mx-auto mt-3 max-w-sm text-center text-sm font-semibold leading-6 text-muted">
-            Use the phone number or email connected to your MowMatch booking.
-          </p>
-
-          <div className="mt-6 space-y-4">
-            <label className="block">
-              <span className="text-sm font-black">Phone or email</span>
-
-              <div className="mt-2 flex items-center gap-3 rounded-2xl bg-green-50 px-4 py-4 ring-1 ring-green-100 focus-within:ring-2 focus-within:ring-green-600">
-                <Phone size={20} className="shrink-0 text-green-700" />
-
-                <input
-                  type="text"
-                  value={identifier}
-                  onChange={handleIdentifierChange}
-                  placeholder="(512) 430-8557 or email"
-                  className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-muted"
-                />
-              </div>
-            </label>
-
-            <label className="block">
-              <span className="text-sm font-black">Demo code</span>
-
-              <div className="mt-2 flex items-center gap-3 rounded-2xl bg-green-50 px-4 py-4 ring-1 ring-green-100 focus-within:ring-2 focus-within:ring-green-600">
-                <Lock size={20} className="shrink-0 text-green-700" />
-
-                <input
-                  type="text"
-                  value={code}
-                  onChange={(event) =>
-                    setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
-                  }
-                  placeholder="123456"
-                  inputMode="numeric"
-                  className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-muted"
-                />
-              </div>
-            </label>
-          </div>
-
-          {error && (
-            <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-600">
-              {error}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            className="button-primary mt-6 w-full"
-          >
-            Log in
-          </button>
-
-          <p className="mt-5 text-center text-sm font-semibold text-muted">
-            New to MowMatch?{" "}
-            <Link to="/#hero" className="font-black text-green-700 underline">
-              See My Prices
-            </Link>
-          </p>
-        </form>
-      </section>
-    </main>
-  );
+  return <main className="min-h-screen bg-[#fff8e7] text-green-950">
+    <Navbar />
+    <section className="mx-auto flex max-w-xl px-4 py-10 sm:px-6">
+      <form onSubmit={submit} className="readable-form w-full rounded-3xl bg-white p-5 shadow-lg ring-1 ring-green-100 sm:p-8">
+        <h1 className="text-center text-3xl font-black">{signup ? "Create your MowMatch account" : "Log in to MowMatch"}</h1>
+        <div className="mt-6 space-y-4">
+          <label className="block">Account action<select className="mt-2 w-full rounded-xl bg-green-50 p-3" value={mode} disabled={busy} onChange={e => { setMode(e.target.value); setError(""); setMessage(""); }}><option value="login">Log in</option><option value="customer">Customer signup</option><option value="pro">Pro signup</option></select></label>
+          {signup && <><label className="block">Full name<input className="mt-2 w-full rounded-xl bg-green-50 p-3" required autoComplete="name" {...field("fullName")} /></label><label className="block">Phone (optional)<input className="mt-2 w-full rounded-xl bg-green-50 p-3" type="tel" autoComplete="tel" {...field("phone")} /></label></>}
+          <label className="block">Email<input className="mt-2 w-full rounded-xl bg-green-50 p-3" type="email" autoComplete="email" required {...field("email")} /></label>
+          <label className="block">Password<input className="mt-2 w-full rounded-xl bg-green-50 p-3" type="password" autoComplete={signup ? "new-password" : "current-password"} required minLength={signup ? 8 : undefined} {...field("password")} /></label>
+        </div>
+        {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-red-700">{error}</p>}
+        {message && <p role="status" className="mt-4 rounded-xl bg-green-50 p-3">{message}</p>}
+        <button disabled={busy} className="button-primary mt-6 w-full" type="submit">{busy ? "Please wait..." : signup ? "Create account" : "Log in"}</button>
+        <p className="mt-5 text-center"><Link to="/#hero" className="font-black text-green-700 underline">See My Prices</Link></p>
+      </form>
+    </section>
+  </main>;
 }
-
-export default Login;

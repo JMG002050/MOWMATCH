@@ -14,6 +14,7 @@ import PaymentMethods from "./pages/PaymentMethods";
 import Properties from "./pages/Properties";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop";
+import AccountHome from "./pages/AccountHome";
 import Login from "./pages/Login";
 import BecomePro from "./pages/BecomePro";
 import CustomerDashboardLayout from "./layouts/CustomerDashboardLayout";
@@ -42,11 +43,12 @@ function App() {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/account" element={protect(<AccountHome />)} />
           <Route
             path="/auth-test"
             element={
               <Suspense fallback={<main className="p-6">Loading...</main>}>
-                <AuthTest />
+                {import.meta.env.DEV ? <AuthTest /> : <Navigate to="/login" replace />}
               </Suspense>
             }
           />

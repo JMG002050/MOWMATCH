@@ -1,3 +1,4 @@
+import { useAuth } from "../auth/AuthContext";
 import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
 
@@ -26,16 +27,14 @@ function ProtectedRoute({
 }) {
   const location = useLocation();
   const request = useSelector((state) => state.serviceRequest);
-  const isAuthenticated =
-    request.authentication?.isAuthenticated ?? request.isAuthenticated;
+  const { session, loading } = useAuth();
+  const isAuthenticated = Boolean(session?.user);
   const isPhoneVerified =
     request.phoneVerification?.isVerified ?? request.phoneVerified;
 
-  if (
-    requireAuth &&
-    !isAuthenticated &&
-    !(requirePhoneVerified && request.selectedPro && !isPhoneVerified)
-  ) {
+  if (requireAuth && loading) return <main role="status" className="p-6">Checking your session...</main>;
+
+  if (requireAuth && !isAuthenticated) {
     return (
       <Navigate to="/login" replace state={getLoginState(location)} />
     );

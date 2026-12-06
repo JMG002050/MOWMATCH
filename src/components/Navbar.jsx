@@ -11,8 +11,10 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 
+import { useAuth } from "../auth/AuthContext";
+import { signOut } from "../lib/auth";
 import logo from "../assets/menu-chicken.png";
 import { signOutCustomer } from "../features/serviceRequest/serviceRequestSlice";
 
@@ -24,10 +26,10 @@ function Navbar() {
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
-  const request = useSelector((state) => state.serviceRequest);
 
-  const hasPortal = request.isAuthenticated && request.customerAccountCreated;
-  const firstName = request.fullName?.trim().split(" ")[0] || "Account";
+  const { session } = useAuth();
+  const hasPortal = Boolean(session?.user);
+  const firstName = session?.user?.user_metadata?.full_name?.trim().split(" ")[0] || "Account";
 
   useEffect(() => {
     if (!isMenuOpen) return undefined;
@@ -70,7 +72,9 @@ function Navbar() {
     setIsMenuOpen(false);
   }
 
-  function handleSignOut() {
+  async function handleSignOut() {
+    const { error } = await signOut();
+    if (error) { window.alert("Unable to sign out. Please try again."); return; }
     dispatch(signOutCustomer());
     closeMenu();
     navigate("/", { replace: true });
@@ -354,7 +358,7 @@ function Navbar() {
 
               {hasPortal && (
                 <p className="mt-2 text-sm font-semibold leading-6 text-on-dark-muted">
-                  {request.email || request.phone || "Signed in"}
+                  {session?.user?.email || "Signed in"}
                 </p>
               )}
             </div>
