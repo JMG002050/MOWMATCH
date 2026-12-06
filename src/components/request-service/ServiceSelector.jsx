@@ -6,7 +6,7 @@ function ServiceSelector({ selectedServices, error, onToggleService }) {
     <fieldset className="mt-8">
       <legend className="text-lg font-black">What service do you need?</legend>
 
-      <p className="mt-1 text-sm font-semibold text-green-950/60">
+      <p className="mt-1 text-sm font-semibold text-muted">
         Lawn mowing is selected by default. Tap to add or remove services.
       </p>
 

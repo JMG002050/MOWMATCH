@@ -190,7 +190,7 @@ function MySchedule({ embedded = false }) {
                   ? "Pending pro confirmation"
                   : "Confirmed"}
               </p>
-              <p className="mt-1 text-sm font-semibold text-green-950/65">
+              <p className="mt-1 text-sm font-semibold text-muted">
                 {proName}
               </p>
             </div>
@@ -209,7 +209,7 @@ function MySchedule({ embedded = false }) {
               <button
                 type="button"
                 onClick={handleCancelPendingRequest}
-                className="mt-3 rounded-xl border border-yellow-700 bg-white px-4 py-3 text-sm font-black text-yellow-950 transition hover:bg-yellow-100"
+                className="button-secondary mt-3"
               >
                 Cancel pending request
               </button>
@@ -264,7 +264,7 @@ function MySchedule({ embedded = false }) {
               })}
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-3 text-xs font-black text-green-900/70">
+            <div className="mt-4 flex flex-wrap gap-3 text-xs font-black text-muted">
               <span className="inline-flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-green-700" />
                 Service day
@@ -279,20 +279,20 @@ function MySchedule({ embedded = false }) {
                 setIsRequestingChange(true);
                 setRequestedDate("");
               }}
-              className="mt-5 rounded-xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-900"
+              className="button-primary mt-5"
             >
               Request Different Date
             </button>
           ) : (
             <div className="mt-5 rounded-2xl bg-[#fffdf1] p-4 ring-1 ring-green-100">
               <p className="font-black">Review schedule change request</p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-green-950/70">
+              <p className="mt-2 text-sm font-semibold leading-6 text-muted">
                 Requested date:{" "}
                 <span className="font-black">
                   {requestedDate ? formatDisplayDate(requestedDate) : "Select a future date"}
                 </span>
               </p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-green-950/70">
+              <p className="mt-2 text-sm font-semibold leading-6 text-muted">
                 This date is a request and is not confirmed yet. Contact your
                 lawn professional to make sure they are available.
               </p>
@@ -301,7 +301,7 @@ function MySchedule({ embedded = false }) {
                   type="button"
                   onClick={handleSubmitChangeRequest}
                   disabled={!requestedDate}
-                  className="rounded-xl bg-green-700 px-5 py-3 text-sm font-black text-white transition hover:bg-green-900 disabled:cursor-not-allowed disabled:bg-gray-300"
+                  className="button-primary"
                 >
                   Submit Change Request
                 </button>
@@ -311,7 +311,7 @@ function MySchedule({ embedded = false }) {
                     setIsRequestingChange(false);
                     setRequestedDate("");
                   }}
-                  className="rounded-xl border border-green-200 bg-white px-5 py-3 text-sm font-black text-green-800 transition hover:border-green-700 hover:bg-green-700 hover:text-white"
+                  className="button-secondary"
                 >
                   Cancel
                 </button>
@@ -352,10 +352,10 @@ function MySchedule({ embedded = false }) {
               <p className="text-sm font-black text-green-700">
                 Expected visit date
               </p>
-              <p className="mt-1 text-sm font-bold text-green-950/75">
+              <p className="mt-1 text-sm font-bold text-muted">
                 {formatDisplayDate(confirmedDate)}
               </p>
-              <p className="mt-2 text-xs font-semibold leading-5 text-green-950/60">
+              <p className="mt-2 text-xs font-semibold leading-5 text-muted">
                 Tap a date on the calendar to choose the expected visit for
                 non-mowing services.
               </p>

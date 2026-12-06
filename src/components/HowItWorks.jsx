@@ -86,7 +86,7 @@ function HowItWorks() {
                 {step.title}
               </h3>
 
-              <p className="mt-2 text-center text-xs font-medium leading-5 text-green-950/75 sm:text-sm sm:leading-6 md:mt-3">
+              <p className="mt-2 text-center text-xs font-medium leading-5 text-muted sm:text-sm sm:leading-6 md:mt-3">
                 {step.text}
               </p>
             </article>

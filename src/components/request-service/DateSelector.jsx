@@ -45,7 +45,7 @@ function DateSelector({
                   isSelected
                     ? "bg-green-700 text-white ring-4 ring-green-300"
                     : date.disabled
-                      ? "cursor-not-allowed bg-white/50 text-gray-300"
+                      ? "cursor-not-allowed bg-white/60 text-muted"
                       : error
                         ? "bg-white text-green-950 ring-2 ring-red-300 hover:bg-green-100"
                         : "bg-white text-green-950 hover:bg-green-100"

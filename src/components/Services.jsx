@@ -2,7 +2,7 @@ import { MARKETING_SERVICE_OPTIONS } from "../data/services";
 
 function Services() {
   return (
-    <section id="services" className="bg-gradient-to-r from-green-900 via-green-800 to-green-600 px-4 py-14 sm:px-5 sm:py-16">
+    <section id="services" className="bg-gradient-to-r from-green-900 via-green-800 to-green-800 px-4 py-14 sm:px-5 sm:py-16">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <p className="text-sm font-black uppercase tracking-[0.25em] text-green-100">
@@ -13,7 +13,7 @@ function Services() {
             Lawn care for every season
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base font-medium leading-7 text-green-50/85 sm:text-lg sm:leading-8">
+          <p className="text-on-dark-muted mx-auto mt-4 max-w-2xl text-base font-medium leading-7 sm:text-lg sm:leading-8">
             From weekly mowing to seasonal cleanups, MowMatch helps you find the
             right local pro for the job.
           </p>

@@ -111,7 +111,7 @@ function PaymentMethods({ embedded = false }) {
                 <p className="font-mono text-2xl font-black tracking-[0.25em]">
                   {selectedLast4 ? `•••• ${selectedLast4}` : "No card"}
                 </p>
-                <p className="mt-2 text-sm font-semibold text-white/65">
+                <p className="mt-2 text-sm font-semibold text-on-dark-muted">
                   {selectedLast4
                     ? `Card ending in ${selectedLast4}`
                     : "Add a card to keep service active."}
@@ -131,7 +131,7 @@ function PaymentMethods({ embedded = false }) {
               setMessage("");
               setError("");
             }}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-900 sm:w-fit"
+            className="button-primary mt-4 w-full sm:w-fit"
           >
             <Save size={18} />
             {isEditing ? "Done editing" : selectedLast4 ? "Edit card" : "Add card"}
@@ -164,14 +164,14 @@ function PaymentMethods({ embedded = false }) {
                             : "bg-white ring-green-100"
                         }`}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <label className="flex min-w-0 flex-1 items-center gap-3">
+                        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+                          <label className="flex min-h-11 min-w-0 flex-1 items-center gap-3">
                             <input
                               type="radio"
                               name="selected-card"
                               checked={isSelected}
                               onChange={() => handleSelectCard(card.last4)}
-                              className="h-4 w-4 accent-green-700"
+                              className="h-4 w-4 shrink-0 accent-green-700"
                             />
                             <span className="min-w-0 font-black">
                               {card.brand} ending in {card.last4}
@@ -182,7 +182,7 @@ function PaymentMethods({ embedded = false }) {
                             <button
                               type="button"
                               onClick={() => handleDeleteCard(card.last4)}
-                              className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-3 py-2 text-xs font-black text-red-700 transition hover:bg-red-100"
+                              className="button-danger-outline"
                             >
                               <Trash2 size={16} />
                               Delete
@@ -214,13 +214,13 @@ function PaymentMethods({ embedded = false }) {
                     inputMode="numeric"
                     autoComplete="cc-number"
                     placeholder="Card number or last 4"
-                    className="mt-2 w-full rounded-xl bg-white px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-gray-400 focus:ring-2 focus:ring-green-600"
+                    className="mt-2 w-full rounded-xl bg-white px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-muted focus:ring-2 focus:ring-green-600"
                   />
                 </label>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-900 sm:w-fit"
+                  className="button-primary sm:w-fit"
                 >
                   <Plus size={18} />
                   Add card
@@ -237,7 +237,7 @@ function PaymentMethods({ embedded = false }) {
             </p>
           )}
 
-          <p className="mt-4 text-xs font-semibold leading-5 text-green-950/60">
+          <p className="mt-4 text-xs font-semibold leading-5 text-muted">
             Demo update only. The app saves card last four digits, not full card
             numbers.
           </p>

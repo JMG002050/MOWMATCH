@@ -1,5 +1,39 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-muted: var(--text-secondary);
+  --color-on-dark-muted: #d6eedf;
+  --color-rating: #8a5a00;
+}
+
+@layer base {
+  :is(h1, h2, h3, legend) {
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  :is(p, dd, label) {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  button {
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  button:not(.service-calendar-day) {
+    min-width: 44px;
+  }
+
+  :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -14,7 +48,7 @@ body {
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: var(--page-bg);
   color: var(--text-primary);
-  overflow-x: hidden;
+  line-height: 1.55;
 }
 
 :root {
@@ -25,7 +59,7 @@ body {
   --surface-tertiary: #fff8e7;
   --sidebar-bg: #073d22;
   --sidebar-text: #ffffff;
-  --primary-green: #008c45;
+  --primary-green: #08783e;
   --primary-green-dark: #04361f;
   --dark-green: #04361f;
   --cream: #f6f1df;
@@ -34,7 +68,8 @@ body {
   --border-green: #b8dfc7;
   --border-color: #b8dfc7;
   --text-primary: #04361f;
-  --text-secondary: #547060;
+  --text-secondary: #425f4d;
+  --border-interactive: #648570;
   --warning-bg: #fff4c2;
   --warning-text: #3d3000;
   --danger: #b42318;
@@ -52,7 +87,7 @@ body {
   min-width: 0;
   justify-content: space-between;
   gap: 0.75rem;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .brand-link {
@@ -131,11 +166,11 @@ body {
 
 .public-mobile-quick-button {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-interactive);
   border-radius: 9999px;
   background: var(--surface-primary);
   padding: 0.55rem 0.75rem;
@@ -165,7 +200,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-interactive);
   border-radius: 9999px;
   background: var(--surface-primary);
   padding: 0.75rem 1.35rem;
@@ -200,7 +235,19 @@ body {
 }
 
 .service-calendar-day {
+  width: 100%;
   min-width: 0;
+  min-height: 44px;
+}
+
+/* Keep seven dates in view on narrow phones without shrinking their height. */
+.service-calendar-grid {
+  column-gap: clamp(2px, 1vw, 8px);
+  row-gap: 8px;
+}
+
+.service-calendar-card {
+  padding-inline: clamp(8px, 2vw, 16px);
 }
 
 .nav-link {
@@ -306,13 +353,11 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--accent-yellow);
+  outline: 3px solid var(--primary-green-dark);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--soft-cream);
 }
 
-#hero-address-input:focus-visible {
-  outline: none;
-}
 
 button,
 a,
@@ -390,7 +435,7 @@ article:hover {
 .dashboard-sidebar-header p:last-child {
   margin: 0.35rem 0 0;
   overflow-wrap: anywhere;
-  color: color-mix(in srgb, var(--sidebar-text) 70%, transparent);
+  color: #d6eedf;
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.4;
@@ -509,8 +554,7 @@ article:hover {
 
 .properties-header h1,
 .property-details-panel h2,
-.property-form h2,
-.delete-dialog h2 {
+.property-form h2 {
   margin: 0;
   color: var(--text-primary);
   font-size: clamp(1.4rem, 2vw, 2rem);
@@ -520,7 +564,7 @@ article:hover {
 
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -562,10 +606,10 @@ article:hover {
   right: 0.75rem;
   z-index: 1;
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--primary-green) 35%, transparent);
+  border: 1px solid var(--border-interactive);
   border-radius: 9999px;
   background: var(--surface-primary);
   color: var(--primary-green);
@@ -581,12 +625,15 @@ article:hover {
 
 .property-card-address {
   max-width: 18ch;
+  overflow-wrap: anywhere;
   font-weight: 900;
   line-height: 1.25;
 }
 
 .property-card-nickname,
 .property-card-badge {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border-radius: 9999px;
   padding: 0.35rem 0.65rem;
   font-size: 0.75rem;
@@ -614,8 +661,7 @@ article:hover {
 }
 
 .property-form-header,
-.property-detail-actions,
-.delete-dialog-actions {
+.property-detail-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -623,8 +669,9 @@ article:hover {
   gap: 0.75rem;
 }
 
-.property-checkbox {
+.readable-form .property-checkbox {
   display: flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.75rem;
 }
@@ -634,6 +681,18 @@ article:hover {
   width: 1.1rem;
   height: 1.1rem;
   accent-color: var(--primary-green);
+}
+
+.property-form input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+
+.property-detail-actions {
+  margin-top: 1rem;
 }
 
 .property-detail-grid {
@@ -663,81 +722,171 @@ article:hover {
   line-height: 1.45;
 }
 
+/* Shared actions retain the existing rounded green-and-cream treatment. */
+.button-primary,
+.button-accent,
+.button-secondary,
+.button-danger,
+.button-danger-outline,
 .property-primary-action,
 .property-secondary-action,
 .property-delete-action,
 .property-confirm-delete-action {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
+  min-width: 44px;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  border: 1px solid transparent;
   border-radius: 0.85rem;
   padding: 0.75rem 1rem;
-  font-weight: 900;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
+:is(.button-primary, .button-accent, .button-secondary, .button-danger, .button-danger-outline,
+  .property-primary-action, .property-secondary-action, .property-delete-action,
+  .property-confirm-delete-action) > svg {
+  flex-shrink: 0;
+}
+
+.button-primary,
 .property-primary-action {
-  border: 1px solid var(--primary-green);
+  border-color: var(--primary-green);
   background: var(--primary-green);
   color: #fff;
+  box-shadow: 0 4px 10px rgb(4 54 31 / 16%);
 }
 
+.button-accent {
+  border-color: #8a6500;
+  background: var(--accent-yellow);
+  color: var(--text-primary);
+  box-shadow: 0 4px 10px rgb(4 54 31 / 12%);
+}
+
+.button-accent:hover:not(:disabled) {
+  background: #ffdc70;
+}
+
+.button-secondary,
 .property-secondary-action {
-  border: 1px solid var(--border-color);
+  border-color: var(--border-interactive);
   background: var(--surface-primary);
   color: var(--text-primary);
 }
 
-.property-delete-action,
-.property-confirm-delete-action {
-  border: 1px solid var(--danger);
+.button-danger-outline,
+.property-delete-action {
+  border-color: var(--danger);
   background: var(--surface-primary);
   color: var(--danger);
 }
 
+.button-danger,
 .property-confirm-delete-action {
+  border-color: var(--danger);
   background: var(--danger);
   color: #fff;
 }
 
-.delete-dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: grid;
+:is(.button-primary, .property-primary-action):hover:not(:disabled) {
+  border-color: var(--dark-green);
+  background: var(--dark-green);
+}
+
+:is(.button-secondary, .property-secondary-action):hover:not(:disabled) {
+  border-color: var(--primary-green);
+  background: var(--surface-secondary);
+}
+
+:is(.button-danger-outline, .property-delete-action):hover:not(:disabled) {
+  background: #fff0ee;
+  border-color: #8f1c13;
+  color: #8f1c13;
+}
+
+:is(.button-danger, .property-confirm-delete-action):hover:not(:disabled) {
+  border-color: #8f1c13;
+  background: #8f1c13;
+}
+
+.icon-button {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  background: rgba(0, 0, 0, 0.48);
-  padding: 1rem;
 }
 
-.delete-dialog {
-  width: min(100%, 32rem);
-  border: 1px solid var(--border-color);
-  border-radius: 1.2rem;
-  background: var(--surface-primary);
-  padding: 1.25rem;
+.icon-button:hover:not(:disabled):not(:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--primary-green);
+}
+
+:is(button, .button-primary, .button-accent, .button-secondary, .button-danger,
+  .button-danger-outline, .nav-button, .authenticated-user-button,
+  .dashboard-nav-link, .public-mobile-quick-button):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:is(.button-primary, .button-accent, .button-secondary, .button-danger, .button-danger-outline,
+  .property-primary-action, .property-secondary-action, .property-delete-action,
+  .property-confirm-delete-action):disabled {
+  border-color: #b7c8be;
+  background: #e5ece7;
+  color: #526559;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+.avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--border-interactive);
+  border-radius: 1rem;
+  background: var(--surface-secondary);
   color: var(--text-primary);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 3px var(--surface-primary);
 }
 
-.delete-dialog p {
-  color: var(--text-secondary);
-  font-weight: 700;
-  line-height: 1.55;
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.delete-dialog strong {
-  display: block;
-  margin-top: 0.4rem;
-  color: var(--text-primary);
+.avatar-sm {
+  width: 48px;
+  height: 48px;
+  font-size: 1rem;
 }
 
-.delete-dialog-warning {
-  border-radius: 0.9rem;
-  background: var(--warning-bg);
-  padding: 0.85rem;
-  color: var(--warning-text) !important;
+.avatar-lg {
+  width: 80px;
+  height: 80px;
+  font-size: 1.5rem;
+}
+
+.avatar-circle {
+  border-radius: 50%;
 }
 
 @media (max-width: 360px) {

@@ -92,7 +92,7 @@ function PropertyQuestions({ formData, errors, onUpdateField, onChoosePets }) {
 
               <FormError id="dogCount-error" message={errors.dogCount} />
 
-              <p className="mt-2 text-xs font-semibold leading-5 text-green-950/60">
+              <p className="mt-2 text-xs font-semibold leading-5 text-muted">
                 Max {MAX_DOG_COUNT} dogs keeps requests realistic and helps pros
                 prepare for the cleanup level.
               </p>

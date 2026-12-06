@@ -53,7 +53,7 @@ export default function Footer() {
         <div>
           <h2 className="text-3xl font-black">MowMatch</h2>
 
-          <p className="mt-4 max-w-sm text-base font-medium leading-7 text-green-100/80">
+          <p className="mt-4 max-w-sm text-base font-medium leading-7 text-on-dark-muted">
             Get matched with trusted local lawn care pros in minutes.
           </p>
 
@@ -68,27 +68,27 @@ export default function Footer() {
 
         <div>
           <h3 className="mb-4 font-black text-white">Company</h3>
-          <ul className="space-y-3 text-sm font-semibold text-green-100/75">
+          <ul className="space-y-3 text-sm font-semibold text-on-dark-muted">
             {renderFooterLinks(companyLinks)}
           </ul>
         </div>
 
         <div>
           <h3 className="mb-4 font-black text-white">For Pros</h3>
-          <ul className="space-y-3 text-sm font-semibold text-green-100/75">
+          <ul className="space-y-3 text-sm font-semibold text-on-dark-muted">
             {renderFooterLinks(proLinks)}
           </ul>
         </div>
 
         <div>
           <h3 className="mb-4 font-black text-white">Support</h3>
-          <ul className="space-y-3 text-sm font-semibold text-green-100/75">
+          <ul className="space-y-3 text-sm font-semibold text-on-dark-muted">
             {renderFooterLinks(supportLinks)}
           </ul>
         </div>
       </div>
 
-      <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-sm font-medium text-green-100/60 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-sm font-medium text-on-dark-muted md:flex-row md:items-center md:justify-between">
         <p>© 2026 MowMatch. All rights reserved.</p>
         <p>Made for easier lawn care.</p>
       </div>

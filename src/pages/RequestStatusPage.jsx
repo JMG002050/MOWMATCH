@@ -16,14 +16,14 @@ function RequestStatusPage() {
 
           <h1 className="mt-6 text-4xl font-black">Request received</h1>
 
-          <p className="mt-4 text-lg font-semibold leading-8 text-green-950/70">
+          <p className="mt-4 text-lg font-semibold leading-8 text-muted">
             Your lawn care request is saved. We will text you when local pros
             start sending prices.
           </p>
 
           <Link
             to="/"
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 px-6 py-4 font-black text-white transition hover:bg-green-800"
+            className="button-primary mt-8"
           >
             <Home size={20} />
             Back home

@@ -1,3 +1,5 @@
+import Avatar from "./Avatar";
+
 const reviews = [
   {
     name: "Maria G.",
@@ -49,7 +51,7 @@ export default function ReviewsCarousel() {
             What customers say
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-lg font-medium leading-8 text-green-950/70">
+          <p className="mx-auto mt-4 max-w-2xl text-lg font-medium leading-8 text-muted">
             Homeowners use MowMatch to compare local pros, book faster, and keep
             their yards looking clean.
           </p>
@@ -66,23 +68,21 @@ export default function ReviewsCarousel() {
                 className="min-w-[260px] rounded-2xl bg-white p-5 shadow-md ring-1 ring-green-100"
               >
                 <div className="mb-3 flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-green-100 text-sm font-black text-green-800">
-                    {review.name.charAt(0)}
-                  </div>
+                  <Avatar name={review.name} size="sm" circle />
 
                   <div>
                     <h3 className="text-sm font-black text-green-950">
                       {review.name}
                     </h3>
-                    <p className="text-xs font-semibold text-green-800/70">
+                    <p className="text-xs font-semibold text-muted">
                       {review.city}
                     </p>
                   </div>
                 </div>
 
-                <div className="mb-3 text-sm text-yellow-400">★★★★★</div>
+                <div className="mb-3 text-sm text-rating">★★★★★</div>
 
-                <p className="max-w-[210px] text-sm font-semibold leading-5 text-green-950/80 sm:max-w-none sm:leading-6">
+                <p className="max-w-[210px] text-sm font-semibold leading-5 text-muted sm:max-w-none sm:leading-6">
                   “{review.text}”
                 </p>
               </article>

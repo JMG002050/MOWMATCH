@@ -56,14 +56,14 @@ function Dashboard({ embedded = false }) {
                 <button
                   type="button"
                   onClick={handleVerifyEmail}
-                  className="rounded-xl bg-green-700 px-4 py-3 text-sm font-black text-white transition hover:bg-green-900"
+                  className="button-primary"
                 >
                   Verify email
                 </button>
               ) : (
                 <Link
                   to="/dashboard/account"
-                  className="rounded-xl bg-green-700 px-4 py-3 text-center text-sm font-black text-white transition hover:bg-green-900"
+                  className="button-primary"
                 >
                   Add email
                 </Link>
@@ -83,7 +83,7 @@ function Dashboard({ embedded = false }) {
                 Your lawn service is confirmed, {firstName}
               </h1>
 
-              <p className="mt-3 text-base font-semibold text-white/70">
+              <p className="mt-3 text-base font-semibold text-on-dark-muted">
                 {request.selectedPro?.name || latestBooking?.provider?.name || "Your lawn pro"} is booked for your property.
               </p>
             </div>
@@ -142,7 +142,7 @@ function Dashboard({ embedded = false }) {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               to="/dashboard/my-pro"
-              className="inline-flex items-center justify-center rounded-2xl bg-yellow-300 px-5 py-4 text-sm font-black text-green-950 transition hover:bg-yellow-400"
+              className="button-accent"
             >
               Message Your Pro
             </Link>

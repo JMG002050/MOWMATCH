@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
 import { CircleMinus, Home, MapPin, Plus, Save, Trash2, X } from "lucide-react";
 
 import Navbar from "../components/Navbar";
+import ConfirmationDialog from "../components/ConfirmationDialog";
 import {
   addProperty,
   deleteProperty,
@@ -26,8 +27,9 @@ function Properties({ embedded = false }) {
     isPrimary: false,
   });
   const [error, setError] = useState("");
-  const cancelDeleteRef = useRef(null);
   const lastDeleteButtonRef = useRef(null);
+  const addPropertyButtonRef = useRef(null);
+  const handleCancelDelete = useCallback(() => setDeleteTarget(null), []);
 
   const properties = request.properties || [];
   const selectedProperty =
@@ -35,25 +37,6 @@ function Properties({ embedded = false }) {
     properties.find((property) => property.isPrimary) ||
     properties[0];
   const latestBooking = request.bookings?.[request.bookings.length - 1];
-
-  useEffect(() => {
-    if (!deleteTarget) return undefined;
-
-    cancelDeleteRef.current?.focus();
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        setDeleteTarget(null);
-        lastDeleteButtonRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [deleteTarget]);
 
   if (!request.customerAccountCreated) {
     return <Navigate to="/" replace />;
@@ -95,6 +78,11 @@ function Properties({ embedded = false }) {
 
     dispatch(deleteProperty(deleteTarget.id));
     setDeleteTarget(null);
+  }
+
+  function handleRequestDelete(event, property) {
+    lastDeleteButtonRef.current = event.currentTarget;
+    setDeleteTarget(property);
   }
 
   function renderDetailValue(label, value) {
@@ -139,7 +127,7 @@ function Properties({ embedded = false }) {
                 {!property.isPrimary && (
                   <button
                     type="button"
-                    onClick={() => setDeleteTarget(property)}
+                    onClick={(event) => handleRequestDelete(event, property)}
                     className="property-card-remove"
                     aria-label={`Remove ${getPropertyAddress(property)}`}
                   >
@@ -171,6 +159,7 @@ function Properties({ embedded = false }) {
           })}
 
           <button
+            ref={addPropertyButtonRef}
             type="button"
             onClick={() => {
               setIsAddingProperty(true);
@@ -194,6 +183,7 @@ function Properties({ embedded = false }) {
                 type="button"
                 onClick={() => setIsAddingProperty(false)}
                 aria-label="Close add property form"
+                className="icon-button rounded-xl bg-white text-green-800"
               >
                 <X size={18} aria-hidden="true" />
               </button>
@@ -303,9 +293,8 @@ function Properties({ embedded = false }) {
               </button>
               {!selectedProperty.isPrimary && (
                 <button
-                  ref={lastDeleteButtonRef}
                   type="button"
-                  onClick={() => setDeleteTarget(selectedProperty)}
+                  onClick={(event) => handleRequestDelete(event, selectedProperty)}
                   className="property-delete-action"
                 >
                   <Trash2 size={18} aria-hidden="true" />
@@ -323,49 +312,27 @@ function Properties({ embedded = false }) {
       </section>
 
       {deleteTarget && (
-        <div className="delete-dialog-backdrop" role="presentation">
-          <section
-            className="delete-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-property-title"
-            aria-describedby="delete-property-description"
-          >
-            <h2 id="delete-property-title">
-              Remove this property?
-            </h2>
-            <p id="delete-property-description">
+        <ConfirmationDialog
+          title="Remove this property?"
+          description={
+            <>
               This will remove the property from your MowMatch account.
               <strong>{getPropertyAddress(deleteTarget)}</strong>
+            </>
+          }
+          confirmLabel="Remove Property"
+          onCancel={handleCancelDelete}
+          onConfirm={handleConfirmDelete}
+          returnFocusRef={lastDeleteButtonRef}
+          fallbackFocusRef={addPropertyButtonRef}
+        >
+          {request.bookingConfirmed && (
+            <p className="confirmation-dialog-warning">
+              Booking history will be preserved as historical data, but this
+              property will be removed from your saved property list.
             </p>
-            {request.bookingConfirmed && (
-              <p className="delete-dialog-warning">
-                Booking history will be preserved as historical data, but this
-                property will be removed from your saved property list.
-              </p>
-            )}
-            <div className="delete-dialog-actions">
-              <button
-                ref={cancelDeleteRef}
-                type="button"
-                onClick={() => {
-                  setDeleteTarget(null);
-                  lastDeleteButtonRef.current?.focus();
-                }}
-                className="property-secondary-action"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmDelete}
-                className="property-confirm-delete-action"
-              >
-                Remove Property
-              </button>
-            </div>
-          </section>
-        </div>
+          )}
+        </ConfirmationDialog>
       )}
     </section>
   );

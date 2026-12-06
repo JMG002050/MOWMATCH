@@ -49,7 +49,7 @@ function StepNavigation() {
           <button
             type="button"
             onClick={() => navigate(currentStep.backPath)}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-black text-green-800 shadow-sm ring-1 ring-green-100 transition hover:bg-green-50"
+            className="button-secondary"
           >
             <ChevronLeft size={18} />
             {currentStep.backLabel}

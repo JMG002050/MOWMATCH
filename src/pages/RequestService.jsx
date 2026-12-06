@@ -164,7 +164,7 @@ function RequestServicePage() {
               Select your services
             </h1>
 
-            <p className="mt-3 text-base font-semibold leading-7 text-green-950/65">
+            <p className="mt-3 text-base font-semibold leading-7 text-muted">
               A few quick taps help local pros give you better pricing.
             </p>
 
@@ -203,7 +203,7 @@ function RequestServicePage() {
 
             <button
               type="submit"
-              className="mt-6 w-full rounded-xl bg-green-700 px-6 py-4 font-black text-white transition hover:bg-green-800"
+              className="button-primary mt-6 w-full"
             >
               See My Prices
             </button>

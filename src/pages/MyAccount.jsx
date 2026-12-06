@@ -149,7 +149,7 @@ function MyAccount({ embedded = false }) {
 
             <Link
               to="/dashboard/payment"
-              className="rounded-full bg-green-50 px-3 py-2 text-xs font-black text-green-700 transition hover:bg-green-700 hover:text-white"
+              className="button-secondary"
             >
               Payment is managed separately
             </Link>
@@ -173,7 +173,7 @@ function MyAccount({ embedded = false }) {
                   </p>
                 </div>
 
-                <p className="mt-1 break-words text-sm font-bold text-green-950/75">
+                <p className="mt-1 break-words text-sm font-bold text-muted">
                   {value}
                 </p>
               </div>
@@ -201,7 +201,7 @@ function MyAccount({ embedded = false }) {
                 <button
                   type="button"
                   onClick={handleConfirmEmail}
-                  className="mt-3 rounded-xl bg-green-700 px-4 py-3 text-sm font-black text-white transition hover:bg-green-900"
+                  className="button-primary mt-3"
                 >
                   Confirm email
                 </button>
@@ -213,7 +213,7 @@ function MyAccount({ embedded = false }) {
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-900"
+              className="button-primary mt-5"
             >
               Edit account information
             </button>
@@ -230,7 +230,7 @@ function MyAccount({ embedded = false }) {
                   onChange={(event) =>
                     updateField("fullName", formatFullName(event.target.value))
                   }
-                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-gray-400 focus:ring-2 focus:ring-green-600"
+                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-muted focus:ring-2 focus:ring-green-600"
                 />
               </label>
 
@@ -242,7 +242,7 @@ function MyAccount({ embedded = false }) {
                   onChange={(event) =>
                     updateField("phone", formatPhoneNumber(event.target.value))
                   }
-                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-gray-400 focus:ring-2 focus:ring-green-600"
+                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-muted focus:ring-2 focus:ring-green-600"
                 />
               </label>
 
@@ -252,7 +252,7 @@ function MyAccount({ embedded = false }) {
                   type="email"
                   value={formData.email}
                   onChange={(event) => updateField("email", event.target.value)}
-                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-gray-400 focus:ring-2 focus:ring-green-600"
+                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-muted focus:ring-2 focus:ring-green-600"
                 />
               </label>
 
@@ -262,14 +262,14 @@ function MyAccount({ embedded = false }) {
                   type="text"
                   value={formData.address}
                   onChange={(event) => updateField("address", event.target.value)}
-                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-gray-400 focus:ring-2 focus:ring-green-600"
+                  className="mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-muted focus:ring-2 focus:ring-green-600"
                 />
               </label>
 
               <div className="flex flex-wrap gap-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-900"
+                  className="button-primary"
                 >
                   <Save size={18} />
                   Save changes
@@ -278,7 +278,7 @@ function MyAccount({ embedded = false }) {
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-green-200 bg-white px-5 py-4 text-sm font-black text-green-800 transition hover:border-green-700 hover:bg-green-700 hover:text-white"
+                  className="button-secondary"
                 >
                   <X size={18} />
                   Cancel

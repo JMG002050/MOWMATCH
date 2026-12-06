@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+import Avatar from "../components/Avatar";
 import StepNavigation from "../components/StepNavigation";
 
 import { useNavigate } from "react-router-dom";
@@ -115,14 +116,14 @@ function QuotesWaiting() {
             Your lawn care quotes are on the way
           </h1>
 
-          <p className="mt-3 text-sm font-semibold leading-6 text-green-950/70">
+          <p className="mt-3 text-sm font-semibold leading-6 text-muted">
             Local pros are reviewing your lawn details. Compare quotes, view
             profiles, and hire your best match.
           </p>
 
           <div className="mt-6 rounded-2xl bg-green-50 p-4">
             <div className="flex items-start justify-between gap-4">
-              <div>
+              <div className="min-w-0 break-words">
                 <p className="text-xs font-black uppercase tracking-wide text-green-700">
                   Property
                 </p>
@@ -131,7 +132,7 @@ function QuotesWaiting() {
                   {formData.address || "Address needed"}
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-green-950/60">
+                <p className="mt-1 text-sm font-semibold text-muted">
                   <span className="block sm:inline">
                     {formData.fullName || "Name needed"}
                   </span>
@@ -145,7 +146,7 @@ function QuotesWaiting() {
               <button
                 type="button"
                 onClick={toggleContactEditing}
-                className="shrink-0 rounded-full bg-white px-3 py-2 text-xs font-black text-green-700 shadow-sm ring-1 ring-green-100 transition hover:bg-green-50"
+                className="button-secondary shrink-0"
               >
                 {isContactEditing ? "Done" : "Edit"}
               </button>
@@ -181,7 +182,7 @@ function QuotesWaiting() {
                         updateField(field, value);
                       }}
                       placeholder={placeholder}
-                      className="mt-2 w-full rounded-xl bg-white px-3 py-3 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-gray-400 focus:ring-2 focus:ring-green-600"
+                      className="mt-2 w-full rounded-xl bg-white px-3 py-3 text-sm font-semibold outline-none ring-1 ring-green-100 placeholder:text-muted focus:ring-2 focus:ring-green-600"
                     />
                   </label>
                 ))}
@@ -196,7 +197,7 @@ function QuotesWaiting() {
               <h2 className="text-2xl font-black">Choose your pro</h2>
             </div>
 
-            <p className="text-xs font-bold text-green-800/70">
+            <p className="text-xs font-bold text-muted">
               {samplePros.length} found
             </p>
           </div>
@@ -207,20 +208,19 @@ function QuotesWaiting() {
                 key={pro.id}
                 className="rounded-3xl bg-white p-4 shadow-md ring-1 ring-green-100"
               >
-                <div className="flex gap-4">
-                  <img
+                <div className="flex gap-3 sm:gap-4">
+                  <Avatar
                     src={pro.image}
-                    alt={pro.name}
-                    className="h-14 w-14 rounded-2xl object-cover"
+                    name={pro.name}
                   />
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
+                    <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+                      <div className="min-w-0 break-words">
                         <h3 className="text-base font-black">{pro.name}</h3>
 
-                        <div className="mt-1 flex flex-wrap items-center gap-1 text-sm font-bold text-green-900/70">
-                          <span className="text-yellow-400">★★★★★</span>
+                        <div className="mt-1 flex flex-wrap items-center gap-1 text-sm font-bold text-muted">
+                          <span className="text-rating">★★★★★</span>
                           <span>{pro.rating}</span>
                           <span>({pro.reviews})</span>
                         </div>
@@ -230,8 +230,8 @@ function QuotesWaiting() {
                         </p>
                       </div>
 
-                      <div className="text-right">
-                        <p className="text-xs font-bold text-green-900/60">
+                      <div className="shrink-0 sm:text-right">
+                        <p className="text-xs font-bold text-muted">
                           From
                         </p>
                         <p className="text-xl font-black">{pro.price}</p>
@@ -240,18 +240,18 @@ function QuotesWaiting() {
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-[3fr_1fr] gap-2">
+                <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                   <button
                     type="button"
                     onClick={() => handleHireClick(pro)}
-                    className="rounded-2xl bg-green-700 px-4 py-4 text-base font-black text-white shadow-lg transition hover:bg-green-800"
+                    className="button-primary"
                   >
                     Hire Pro
                   </button>
 
                   <button
                     type="button"
-                    className="rounded-2xl border border-green-200 px-3 py-4 text-sm font-black text-green-800 transition hover:bg-green-50"
+                    className="button-secondary"
                   >
                     Profile
                   </button>
@@ -270,7 +270,7 @@ function QuotesWaiting() {
           <dl className="space-y-3 text-sm">
             <div>
               <dt className="font-black text-green-700">Services</dt>
-              <dd className="font-semibold text-green-950/70">
+              <dd className="font-semibold text-muted">
                 {request.services?.length
                   ? request.services.join(", ")
                   : "Lawn mowing"}
@@ -279,14 +279,14 @@ function QuotesWaiting() {
 
             <div>
               <dt className="font-black text-green-700">Date</dt>
-              <dd className="font-semibold text-green-950/70">
+              <dd className="font-semibold text-muted">
                 {request.selectedDate || "Flexible"}
               </dd>
             </div>
 
             <div>
               <dt className="font-black text-green-700">Pets</dt>
-              <dd className="font-semibold text-green-950/70">
+              <dd className="font-semibold text-muted">
                 {request.hasPets === "Dog in yard"
                   ? `${request.dogCount || "Unknown"} ${
                       Number(request.dogCount) === 1 ? "dog" : "dogs"
@@ -314,7 +314,8 @@ function QuotesWaiting() {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-4 text-left"
+                    aria-expanded={isOpen}
+                    className="flex min-h-11 w-full items-center justify-between gap-4 rounded-lg text-left hover:bg-green-50"
                   >
                     <span className="text-sm font-black">{faq.question}</span>
 
@@ -326,7 +327,7 @@ function QuotesWaiting() {
                   </button>
 
                   {isOpen && (
-                    <p className="mt-2 text-sm font-semibold leading-6 text-green-950/65">
+                    <p className="mt-2 text-sm font-semibold leading-6 text-muted">
                       {faq.answer}
                     </p>
                   )}

@@ -34,7 +34,7 @@ function TrustBar() {
           Why MowMatch?
         </h2>
 
-        <div className="mt-10 grid gap-5 rounded-[2rem] bg-gradient-to-r from-green-900 via-green-800 to-green-600 p-6 text-white shadow-xl md:grid-cols-4 md:p-8">
+        <div className="mt-10 grid gap-5 rounded-[2rem] bg-gradient-to-r from-green-900 via-green-800 to-green-800 p-6 text-white shadow-xl md:grid-cols-2 md:p-8 xl:grid-cols-4">
           {trustItems.map((item) => (
             <div
               key={item.title}
@@ -49,7 +49,7 @@ function TrustBar() {
               </div>
 
               <h3 className="mt-4 text-xl font-black">{item.title}</h3>
-              <p className="mt-2 text-sm font-medium leading-6 text-white/80">
+              <p className="text-on-dark-muted mt-2 text-sm font-medium leading-6">
                 {item.text}
               </p>
             </div>
@@ -60,14 +60,14 @@ function TrustBar() {
               Ready for a better lawn?
             </h3>
 
-            <p className="mt-3 text-sm font-semibold leading-6 text-green-950/70">
+            <p className="mt-3 text-sm font-semibold leading-6 text-muted">
               Get matched with local pros in minutes.
             </p>
 
             <Link
               to="/#hero"
               onClick={handleQuoteClick}
-              className="mt-5 inline-block rounded-xl bg-yellow-300 px-8 py-4 font-black text-green-950 transition hover:bg-yellow-200"
+              className="button-accent mt-5"
             >
               See My Prices
             </Link>

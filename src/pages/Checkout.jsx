@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
+import Avatar from "../components/Avatar";
 import StepNavigation from "../components/StepNavigation";
 
 import {
@@ -18,7 +19,7 @@ import { formatCardExpiry, formatCardNumber } from "../utils/formatters";
 import { getDigits, validateCheckoutForm } from "../utils/validation";
 
 function getFieldClass(error) {
-  return `mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 placeholder:text-gray-400 focus:ring-2 ${
+  return `mt-2 w-full rounded-xl bg-green-50 px-4 py-4 text-sm font-semibold outline-none ring-1 placeholder:text-muted focus:ring-2 ${
     error
       ? "ring-red-300 focus:ring-red-500"
       : "ring-green-100 focus:ring-green-600"
@@ -103,17 +104,16 @@ function Checkout() {
             Add payment information
           </h1>
 
-          <p className="mt-3 text-sm font-semibold leading-6 text-green-950/70">
+          <p className="mt-3 text-sm font-semibold leading-6 text-muted">
             Your phone is verified. Add a payment method to complete your lawn
             service booking.
           </p>
 
           <div className="mt-6 rounded-3xl bg-[#fffdf1] p-4 ring-1 ring-green-100">
-            <div className="flex items-center gap-3">
-              <img
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+              <Avatar
                 src={request.selectedPro.image}
-                alt={request.selectedPro.name}
-                className="h-14 w-14 rounded-2xl object-cover"
+                name={request.selectedPro.name}
               />
 
               <div className="min-w-0 flex-1">
@@ -121,16 +121,16 @@ function Checkout() {
                   Selected pro
                 </p>
 
-                <h2 className="font-black">{request.selectedPro.name}</h2>
+                <h2 className="break-words font-black">{request.selectedPro.name}</h2>
 
-                <p className="mt-1 text-sm font-bold text-green-900/70">
-                  <span className="text-yellow-400">★★★★★</span>{" "}
+                <p className="mt-1 text-sm font-bold text-muted">
+                  <span className="text-rating">★★★★★</span>{" "}
                   {request.selectedPro.rating} ({request.selectedPro.reviews})
                 </p>
               </div>
 
-              <div className="text-right">
-                <p className="text-xs font-bold text-green-900/60">From</p>
+              <div className="col-span-2 flex items-baseline gap-2 sm:col-span-1 sm:block sm:text-right">
+                <p className="text-xs font-bold text-muted">From</p>
                 <p className="text-2xl font-black">
                   {request.selectedPro.price}
                 </p>
@@ -185,7 +185,7 @@ function Checkout() {
 
                 <div>
                   <h2 className="font-black">Payment method</h2>
-                  <p className="text-sm font-semibold text-green-950/60">
+                  <p className="text-sm font-semibold text-muted">
                     You will not be charged today.
                   </p>
                 </div>
@@ -289,7 +289,7 @@ function Checkout() {
               <div className="mt-4 flex gap-2 rounded-2xl bg-[#fffdf1] p-4">
                 <Lock className="shrink-0 text-green-700" size={20} />
 
-                <p className="text-sm font-semibold leading-6 text-green-950/65">
+                <p className="text-sm font-semibold leading-6 text-muted">
                   Demo only. Later, this should use Stripe or another payment
                   provider. Never store full card numbers yourself.
                 </p>
@@ -298,7 +298,7 @@ function Checkout() {
 
             <button
               type="submit"
-              className="mt-6 w-full rounded-2xl bg-green-700 px-6 py-4 text-base font-black text-white shadow-lg transition hover:bg-green-800"
+              className="button-primary mt-6 w-full"
             >
               Confirm Booking
             </button>

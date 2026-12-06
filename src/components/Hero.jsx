@@ -160,7 +160,7 @@ function Hero() {
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Enter house address"
                 aria-label="Property address"
-                className="min-w-0 w-full bg-transparent px-4 py-4 text-sm font-semibold outline-none placeholder:text-gray-400 sm:text-base rounded-xl"
+                className="min-w-0 w-full bg-transparent px-4 py-4 text-sm font-semibold outline-none placeholder:text-muted sm:text-base rounded-xl"
               />
             </div>
 
@@ -188,7 +188,7 @@ function Hero() {
                       }
                       placeholder="Full name"
                       aria-label="Full name"
-                      className="w-full bg-transparent py-4 text-sm font-semibold outline-none placeholder:text-gray-400 sm:text-base rounded-xl px-4"
+                      className="w-full bg-transparent py-4 text-sm font-semibold outline-none placeholder:text-muted sm:text-base rounded-xl px-4"
                     />
                   </div>
 
@@ -202,7 +202,7 @@ function Hero() {
                       }
                       placeholder=" Mobile phone"
                       aria-label="Mobile phone"
-                      className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-gray-400 sm:text-base rounded-xl px-4"
+                      className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-muted sm:text-base rounded-xl px-4"
                     />
                   </div>
 
@@ -214,7 +214,7 @@ function Hero() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder=" Email"
                       aria-label="Email"
-                      className="w-full bg-transparent py-4 text-sm font-semibold outline-none placeholder:text-gray-400 sm:text-base rounded-xl px-4"
+                      className="w-full bg-transparent py-4 text-sm font-semibold outline-none placeholder:text-muted sm:text-base rounded-xl px-4"
                     />
                   </div>
                 </div>
@@ -223,7 +223,7 @@ function Hero() {
 
             <button
               type="submit"
-              className="mt-3 block w-full rounded-xl bg-green-700 px-5 py-4 text-center text-sm font-black text-white transition hover:bg-green-800 sm:text-base"
+              className="button-primary mt-3 w-full"
             >
               See My Prices
             </button>

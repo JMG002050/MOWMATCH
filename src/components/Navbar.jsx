@@ -266,7 +266,7 @@ function Navbar() {
               <Link
                 to="/become-a-pro"
                 onClick={closeMenu}
-                className="nav-button rounded-full border border-green-200 bg-white px-5 py-2.5 text-base font-black text-green-800 transition hover:border-green-700 hover:bg-green-700 hover:text-white"
+                className="nav-button rounded-full border border-green-700 bg-white px-5 py-2.5 text-base font-black text-green-800 transition hover:border-green-700 hover:bg-green-700 hover:text-white"
               >
                 Become a Pro
               </Link>
@@ -318,7 +318,7 @@ function Navbar() {
               ref={menuButtonRef}
               type="button"
               onClick={() => setIsMenuOpen((current) => !current)}
-              className="grid h-11 w-11 place-items-center rounded-full bg-green-700 text-white shadow-sm transition hover:bg-green-900"
+              className="icon-button rounded-full bg-green-700 text-white shadow-sm hover:bg-green-900"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-nav-menu"
@@ -353,7 +353,7 @@ function Navbar() {
               </h2>
 
               {hasPortal && (
-                <p className="mt-2 text-sm font-semibold leading-6 text-white/65">
+                <p className="mt-2 text-sm font-semibold leading-6 text-on-dark-muted">
                   {request.email || request.phone || "Signed in"}
                 </p>
               )}
@@ -412,7 +412,7 @@ function Navbar() {
                     <Link
                       to="/login"
                       onClick={closeMenu}
-                      className="flex min-h-12 w-full items-center justify-center rounded-2xl border border-green-600 bg-green-600 px-5 py-4 text-center text-lg font-black text-white shadow-sm transition hover:border-green-500 hover:bg-green-500"
+                      className="button-primary w-full"
                     >
                       Log in
                     </Link>

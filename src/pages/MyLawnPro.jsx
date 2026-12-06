@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { CalendarDays, DollarSign, Home, MessageCircle, Phone, Plus, Search, ShieldCheck, Star } from "lucide-react";
 
 import Navbar from "../components/Navbar";
+import Avatar from "../components/Avatar";
 import { SERVICE_OPTIONS } from "../data/services";
 import {
   clearSelectedPro,
@@ -91,13 +92,13 @@ function MyLawnPro({ embedded = false }) {
   const content = (
       <section className={embedded ? "dashboard-route-content" : "mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8"}>
         <section className="rounded-3xl bg-white p-5 shadow-md ring-1 ring-green-100 sm:p-6">
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-green-50 text-green-700">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700">
                 <ShieldCheck size={22} />
               </div>
 
-              <div>
+              <div className="min-w-0 break-words">
                 <p className="text-xs font-black uppercase tracking-wide text-green-700">
                   My Pro
                 </p>
@@ -108,8 +109,8 @@ function MyLawnPro({ embedded = false }) {
             </div>
 
             {request.selectedPro && (
-              <div className="text-right">
-                <p className="text-xs font-bold text-green-900/60">From</p>
+              <div className="shrink-0 text-right">
+                <p className="text-xs font-bold text-muted">From</p>
                 <p className="text-2xl font-black">
                   {request.selectedPro.price || "$--"}
                 </p>
@@ -120,19 +121,19 @@ function MyLawnPro({ embedded = false }) {
           {request.selectedPro ? (
             <>
               <div className="flex flex-col gap-4 rounded-3xl bg-[#fffdf1] p-4 ring-1 ring-green-100 sm:flex-row sm:items-center">
-                <img
+                <Avatar
                   src={request.selectedPro.image}
-                  alt={request.selectedPro.name || "My Lawn Pro"}
-                  className="h-20 w-20 rounded-2xl object-cover"
+                  name={request.selectedPro.name || "My Lawn Pro"}
+                  size="lg"
                 />
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-black">
+                  <p className="break-words font-black">
                     {request.selectedPro.name || "My Lawn Pro"}
                   </p>
 
-                  <p className="mt-1 text-sm font-bold text-green-900/70">
-                    <span className="text-yellow-400">★★★★★</span>{" "}
+                  <p className="mt-1 text-sm font-bold text-muted">
+                    <span className="text-rating">★★★★★</span>{" "}
                     {request.selectedPro.rating || "4.9"} (
                     {request.selectedPro.reviews || "100"})
                   </p>
@@ -141,7 +142,7 @@ function MyLawnPro({ embedded = false }) {
                     {request.selectedPro.badge || "Trusted pro"}
                   </p>
 
-                  <p className="mt-3 text-sm font-semibold leading-6 text-green-950/65">
+                  <p className="mt-3 text-sm font-semibold leading-6 text-muted">
                     Mock provider profile for your confirmed MowMatch booking.
                     Contact actions become available after phone verification,
                     payment, and booking confirmation.
@@ -168,7 +169,7 @@ function MyLawnPro({ embedded = false }) {
                         {label}
                       </p>
                     </div>
-                    <p className="mt-2 text-sm font-bold leading-6 text-green-950/75">
+                    <p className="mt-2 text-sm font-bold leading-6 text-muted">
                       {value}
                     </p>
                   </div>
@@ -179,7 +180,7 @@ function MyLawnPro({ embedded = false }) {
                 <button
                   type="button"
                   disabled={!contactAllowed}
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-green-700 px-4 py-4 text-sm font-black text-white transition hover:bg-green-900 disabled:cursor-not-allowed disabled:bg-gray-300"
+                  className="button-primary"
                 >
                   <MessageCircle size={18} />
                   Message Your Pro
@@ -188,7 +189,7 @@ function MyLawnPro({ embedded = false }) {
                 <button
                   type="button"
                   disabled={!contactAllowed}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-green-200 px-4 py-4 text-sm font-black text-green-800 transition hover:border-green-700 hover:bg-green-700 hover:text-white disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400"
+                  className="button-secondary"
                 >
                   <Phone size={18} />
                   Contact Your Pro
@@ -204,7 +205,7 @@ function MyLawnPro({ embedded = false }) {
 
               <section className="mt-5 rounded-3xl bg-green-50 p-4 ring-1 ring-green-100">
                 <h2 className="font-black">Leave a review</h2>
-                <div className="mt-3 flex gap-2">
+                <div className="mt-3 flex flex-wrap gap-2">
                   {[1, 2, 3, 4, 5].map((rating) => {
                     const isSelected = reviewRating >= rating;
 
@@ -217,7 +218,8 @@ function MyLawnPro({ embedded = false }) {
                           setMessage("");
                         }}
                         aria-label={`${rating} star review`}
-                        className={`grid h-11 w-11 place-items-center rounded-xl transition ${
+                        aria-pressed={reviewRating === rating}
+                        className={`icon-button rounded-xl ${
                           isSelected
                             ? "bg-yellow-300 text-green-950"
                             : "bg-white text-green-700 ring-1 ring-green-100"
@@ -235,7 +237,7 @@ function MyLawnPro({ embedded = false }) {
                 <button
                   type="button"
                   onClick={handleReviewSubmit}
-                  className="mt-4 rounded-xl bg-green-700 px-5 py-3 text-sm font-black text-white transition hover:bg-green-900"
+                  className="button-primary mt-4"
                 >
                   Save review
                 </button>
@@ -247,13 +249,13 @@ function MyLawnPro({ embedded = false }) {
               <p className="mt-3 font-black">
                 You have not hired a lawn professional yet.
               </p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-green-950/65">
+              <p className="mt-2 text-sm font-semibold leading-6 text-muted">
                 You can request more services while we help you find the right
                 provider.
               </p>
               <Link
                 to="/request-service"
-                className="mt-4 inline-flex items-center justify-center rounded-2xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-900"
+                className="button-primary mt-4"
               >
                 Start a service request
               </Link>
@@ -267,7 +269,7 @@ function MyLawnPro({ embedded = false }) {
                 setShowServicePicker((current) => !current);
                 setMessage("");
               }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-900 sm:w-auto"
+              className="button-primary w-full sm:w-auto"
             >
               <Plus size={18} />
               Request more services
@@ -309,7 +311,7 @@ function MyLawnPro({ embedded = false }) {
                 <button
                   type="button"
                   onClick={handleSaveServices}
-                  className="mt-4 rounded-xl bg-green-700 px-5 py-3 text-sm font-black text-white transition hover:bg-green-900"
+                  className="button-primary mt-4"
                 >
                   Save services
                 </button>
@@ -327,7 +329,7 @@ function MyLawnPro({ embedded = false }) {
             <button
               type="button"
               onClick={handleFindNewProvider}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-white px-4 py-4 text-sm font-black text-red-700 transition hover:bg-red-100 sm:w-auto"
+              className="button-danger-outline mt-4 w-full sm:w-auto"
             >
               <Search size={18} />
               Find a new Provider

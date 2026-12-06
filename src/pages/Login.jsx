@@ -87,7 +87,7 @@ function Login() {
             Log in to MowMatch
           </h1>
 
-          <p className="mx-auto mt-3 max-w-sm text-center text-sm font-semibold leading-6 text-green-950/65">
+          <p className="mx-auto mt-3 max-w-sm text-center text-sm font-semibold leading-6 text-muted">
             Use the phone number or email connected to your MowMatch booking.
           </p>
 
@@ -103,7 +103,7 @@ function Login() {
                   value={identifier}
                   onChange={handleIdentifierChange}
                   placeholder="(512) 430-8557 or email"
-                  className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-gray-400"
+                  className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-muted"
                 />
               </div>
             </label>
@@ -122,7 +122,7 @@ function Login() {
                   }
                   placeholder="123456"
                   inputMode="numeric"
-                  className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-gray-400"
+                  className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-muted"
                 />
               </div>
             </label>
@@ -136,12 +136,12 @@ function Login() {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-2xl bg-green-700 px-6 py-4 text-base font-black text-white shadow-lg transition hover:bg-green-800"
+            className="button-primary mt-6 w-full"
           >
             Log in
           </button>
 
-          <p className="mt-5 text-center text-sm font-semibold text-green-950/65">
+          <p className="mt-5 text-center text-sm font-semibold text-muted">
             New to MowMatch?{" "}
             <Link to="/#hero" className="font-black text-green-700 underline">
               See My Prices

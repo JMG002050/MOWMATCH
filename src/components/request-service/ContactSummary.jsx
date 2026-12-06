@@ -32,7 +32,7 @@ function ContactSummary({
   return (
     <section className="mt-6 rounded-2xl bg-green-50 p-4">
       <div className="flex items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0 break-words">
           <p className="text-xs font-black uppercase tracking-wide text-green-700">
             Property
           </p>
@@ -41,7 +41,7 @@ function ContactSummary({
             {formData.address || "Address needed"}
           </p>
 
-          <p className="mt-2 space-y-1 text-sm font-semibold text-green-950/60">
+          <p className="mt-2 space-y-1 text-sm font-semibold text-muted">
             <span className="block">{formData.fullName || "Name needed"}</span>
             <span className="block">{formData.phone || "Phone needed"}</span>
           </p>
@@ -50,7 +50,7 @@ function ContactSummary({
         <button
           type="button"
           onClick={onToggleEditing}
-          className="shrink-0 rounded-full bg-white px-3 py-2 text-xs font-black text-green-700 shadow-sm ring-1 ring-green-100 transition hover:bg-green-50"
+          className="button-secondary shrink-0"
         >
           {isEditing ? "Done" : "Edit"}
         </button>
@@ -74,7 +74,7 @@ function ContactSummary({
                   placeholder={placeholder}
                   aria-invalid={hasError}
                   aria-describedby={hasError ? errorId : undefined}
-                  className={`mt-2 w-full rounded-xl bg-white px-3 py-3 text-sm font-semibold outline-none ring-1 placeholder:text-gray-400 focus:ring-2 ${
+                  className={`mt-2 w-full rounded-xl bg-white px-3 py-3 text-sm font-semibold outline-none ring-1 placeholder:text-muted focus:ring-2 ${
                     hasError
                       ? "ring-red-300 focus:ring-red-500"
                       : "ring-green-100 focus:ring-green-600"

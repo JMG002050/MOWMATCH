@@ -313,3 +313,125 @@ describe("checkout", () => {
     });
   });
 });
+
+describe("property removal confirmation", () => {
+  function renderProperties() {
+    return renderApp("/dashboard/properties", {
+      fullName: "Sam Green",
+      address: "123 Grass St",
+      customerAccountCreated: true,
+      bookingConfirmed: true,
+      isAuthenticated: true,
+      authentication: { isAuthenticated: true },
+      selectedPropertyId: "rental",
+      properties: [
+        { id: "home", address: "123 Grass St", isPrimary: true },
+        { id: "rental", address: "456 Oak Avenue", isPrimary: false },
+      ],
+      bookings: [
+        { id: "booking-1", property: { address: "456 Oak Avenue" }, status: "confirmed" },
+      ],
+    });
+  }
+
+  test("renders outside the route wrapper, traps focus, and cancels with Escape", async () => {
+    const user = userEvent.setup();
+    const store = renderProperties();
+    const trigger = screen.getByRole("button", { name: "Remove 456 Oak Avenue" });
+    const appContainer = trigger.closest(".route-transition").parentElement;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousPageOverflow = document.documentElement.style.overflow;
+
+    await user.click(trigger);
+
+    const dialog = screen.getByRole("dialog", { name: "Remove this property?" });
+    const cancel = within(dialog).getByRole("button", { name: "Cancel" });
+    const confirm = within(dialog).getByRole("button", { name: "Remove Property" });
+    expect(dialog.parentElement.parentElement).toBe(document.body);
+    expect(dialog).toHaveAccessibleDescription(/456 Oak Avenue.*Booking history/);
+    expect(cancel).toHaveFocus();
+    expect(appContainer).toHaveAttribute("inert");
+    expect(appContainer).toHaveAttribute("aria-hidden", "true");
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
+
+    await user.tab({ shift: true });
+    expect(confirm).toHaveFocus();
+    await user.tab();
+    expect(cancel).toHaveFocus();
+    await user.tab();
+    expect(confirm).toHaveFocus();
+    await user.tab();
+    expect(cancel).toHaveFocus();
+    trigger.focus();
+    expect(cancel).toHaveFocus();
+    dialog.focus();
+    await user.tab({ shift: true });
+    expect(confirm).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(store.getState().serviceRequest.properties).toHaveLength(2);
+    expect(appContainer).not.toHaveAttribute("inert");
+    expect(appContainer).not.toHaveAttribute("aria-hidden");
+    expect(document.body.style.overflow).toBe(previousBodyOverflow);
+    expect(document.documentElement.style.overflow).toBe(previousPageOverflow);
+  });
+
+  test("Cancel restores focus to the detail action and leaves properties intact", async () => {
+    const user = userEvent.setup();
+    const store = renderProperties();
+    const trigger = screen.getByRole("button", { name: "Remove Property" });
+
+    await user.click(trigger);
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(store.getState().serviceRequest.properties).toHaveLength(2);
+  });
+
+  test.each(["Remove 456 Oak Avenue", "Remove Property"])(
+    "confirming from %s preserves booking history and moves focus to a surviving action",
+    async (triggerName) => {
+      const user = userEvent.setup();
+      const store = renderProperties();
+      const originalBookings = store.getState().serviceRequest.bookings;
+
+      expect(screen.queryByRole("button", { name: "Remove 123 Grass St" })).not.toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: triggerName }));
+      await user.click(
+        within(screen.getByRole("dialog")).getByRole("button", { name: "Remove Property" })
+      );
+
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(store.getState().serviceRequest.properties).toHaveLength(1);
+      expect(store.getState().serviceRequest.properties).toMatchObject([
+        { id: "home", address: "123 Grass St", isPrimary: true },
+      ]);
+      expect(store.getState().serviceRequest.bookings).toEqual(originalBookings);
+      expect(screen.getByRole("button", { name: "Add a New Property" })).toHaveFocus();
+    }
+  );
+
+  test("unmounting an open confirmation restores page scrolling and background attributes", async () => {
+    const user = userEvent.setup();
+    renderProperties();
+    const trigger = screen.getByRole("button", { name: "Remove 456 Oak Avenue" });
+    const appContainer = trigger.closest(".route-transition").parentElement;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousPageOverflow = document.documentElement.style.overflow;
+    appContainer.setAttribute("aria-hidden", "false");
+
+    await user.click(trigger);
+    cleanup();
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(appContainer).not.toHaveAttribute("inert");
+    expect(appContainer).toHaveAttribute("aria-hidden", "false");
+    expect(document.body.style.overflow).toBe(previousBodyOverflow);
+    expect(document.documentElement.style.overflow).toBe(previousPageOverflow);
+  });
+});

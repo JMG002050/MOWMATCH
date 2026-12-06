@@ -12,7 +12,7 @@ function BecomePro() {
       <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-black text-green-700 transition hover:text-green-900"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-black text-green-700 transition hover:text-green-900"
         >
           <ArrowLeft size={18} />
           Back home
@@ -27,7 +27,7 @@ function BecomePro() {
             Grow your route with MowMatch
           </h1>
 
-          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-green-950/70">
+          <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-muted">
             This pro signup area is ready for the next onboarding step. For now,
             customers stay on the normal booking flow and pros have a clear
             destination from the menu.
@@ -53,7 +53,7 @@ function BecomePro() {
 
           <Link
             to="/"
-            className="mt-7 inline-flex rounded-2xl bg-green-700 px-5 py-4 text-sm font-black text-white shadow-sm transition hover:bg-green-800"
+            className="button-primary mt-7"
           >
             Return to MowMatch
           </Link>

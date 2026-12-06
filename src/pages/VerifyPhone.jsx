@@ -89,7 +89,7 @@ function VerifyPhone() {
             Verify your phone
           </h1>
 
-          <p className="mt-3 text-sm font-semibold leading-6 text-green-950/70">
+          <p className="mt-3 text-sm font-semibold leading-6 text-muted">
             We text a six-digit code before collecting payment so your pro can
             safely coordinate arrival details after booking.
           </p>
@@ -107,7 +107,7 @@ function VerifyPhone() {
               <div className="min-w-0 flex-1">
                 <h2 className="font-black">Code sent to {maskedPhone}</h2>
 
-                <p className="mt-1 text-sm font-semibold leading-6 text-green-950/65">
+                <p className="mt-1 text-sm font-semibold leading-6 text-muted">
                   Enter the code from your text message to continue to payment.
                 </p>
 
@@ -116,7 +116,7 @@ function VerifyPhone() {
                     <p className="font-black text-green-700">
                       Phone verified
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-green-950/65">
+                    <p className="mt-1 text-sm font-semibold text-muted">
                       Payment is now available for this booking.
                     </p>
                   </div>
@@ -146,7 +146,7 @@ function VerifyPhone() {
                         aria-describedby={
                           verification.error ? "phone-code-error" : undefined
                         }
-                        className={`mt-2 w-full rounded-xl bg-white px-4 py-4 text-sm font-semibold outline-none ring-1 placeholder:text-gray-400 focus:ring-2 ${
+                        className={`mt-2 w-full rounded-xl bg-white px-4 py-4 text-sm font-semibold outline-none ring-1 placeholder:text-muted focus:ring-2 ${
                           verification.error
                             ? "ring-red-300 focus:ring-red-500"
                             : "ring-green-100 focus:ring-green-600"
@@ -166,7 +166,7 @@ function VerifyPhone() {
                     <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
                       <button
                         type="submit"
-                        className="rounded-xl bg-green-700 px-5 py-4 text-sm font-black text-white transition hover:bg-green-800"
+                        className="button-primary"
                       >
                         Verify Code
                       </button>
@@ -175,7 +175,7 @@ function VerifyPhone() {
                         type="button"
                         onClick={handleResendCode}
                         disabled={secondsRemaining > 0}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-4 text-sm font-black text-green-700 ring-1 ring-green-100 transition hover:bg-green-50 disabled:cursor-not-allowed disabled:text-green-950/35"
+                        className="button-secondary"
                       >
                         <RefreshCw size={17} />
                         {secondsRemaining > 0
@@ -191,7 +191,7 @@ function VerifyPhone() {
 
           <div className="mt-5 flex gap-2 rounded-2xl bg-[#fffdf1] p-4">
             <ShieldCheck className="shrink-0 text-green-700" size={20} />
-            <p className="text-sm font-semibold leading-6 text-green-950/65">
+            <p className="text-sm font-semibold leading-6 text-muted">
               Payment and pro contact stay locked until this phone number is
               verified.
             </p>
@@ -201,7 +201,7 @@ function VerifyPhone() {
             type="button"
             onClick={handleProceedToPayment}
             disabled={!isVerified}
-            className="mt-6 w-full rounded-2xl bg-green-700 px-6 py-4 text-base font-black text-white shadow-lg transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-300"
+            className="button-primary mt-6 w-full"
           >
             Continue to Payment
           </button>
